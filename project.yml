@@ -1,0 +1,26 @@
+name: ProjectRemote
+options:
+  deploymentTarget:
+    iOS: '16.0'
+targets:
+  ProjectRemote:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.project.remote
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Busca y controla dispositivos propios en la red local.
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Detecta accesorios Bluetooth cercanos.
+        INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking: YES
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Project Remote
+        NSLocalNetworkUsageDescription: Busca dispositivos autorizados en la red local.
+        NSBluetoothAlwaysUsageDescription: Detecta accesorios Bluetooth cercanos.
+        NSBonjourServices: ['_roku._tcp', '_airplay._tcp', '_googlecast._tcp', '_androidtvremote2._tcp']
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UILaunchScreen: {}
